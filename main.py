@@ -47,3 +47,8 @@ def monthly_sales():
         .sort_values("Month")
     )
     return result.to_dict(orient="records")
+    
+@app.get("/sales/top")
+def get_top_sales():
+    df = pd.read_csv(CSV_PATH)
+    return df.head(20).to_dict(orient="records")
